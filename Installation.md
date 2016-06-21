@@ -19,3 +19,11 @@ serial_number: 3uVW-76fR-Vwat-hOPC-API
 gul_serial_number: 3uQS-74Rh-hawL-KXZh-GUL
 use_ssl: "true"
 ```
+Any changes to the default other than the installation directory will require coordination with the person installing the Oasis Loss Modelling Framework so that it may be configured to call the ARA Oasis REST API correctly.  
+
+```./install/hosts``` looks lite the following and consists of entries for each server you will be installing the API on:
+```
+[apiserver]
+localhost        ansible_connection=local
+your-server-name ansible_connection=ssh     ansible_user=adminuser
+```
