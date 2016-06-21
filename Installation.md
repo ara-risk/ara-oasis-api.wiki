@@ -1,1 +1,1 @@
-## Installation
+ARA, Inc. Oasis API and compute nodes are able to be deployed in an automated fashion using a provided Ansible installation script.  
