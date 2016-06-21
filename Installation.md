@@ -5,6 +5,7 @@ ARA, Inc. Oasis API and compute nodes are able to be deployed in an automated fa
 * Python 2.7.x on the machine you will be deploying from 
 * sshpass if deploying to remote servers with password authentication
 * Ansible 2.x installed on the machine you will be deploying from (this may be the target server in a single server instance)
+* Access to an account on the target server that has administrative privileges via sudo
 
 ### Configuring your installation
 Along with the software you will have received Ansible installation scripts located in the "install" directory.  Within the install directory there is a file located at: ```./install/group_vars/all``` and another located at ```./install/hosts``` These are the only two files you need to modify.
@@ -27,3 +28,10 @@ Any changes to the default other than the installation directory will require co
 localhost        ansible_connection=local
 your-server-name ansible_connection=ssh     ansible_user=adminuser
 ```
+
+Once you have modified your hosts file and made any necessary configuration changes you may then run the Ansible script to deploy and configure your server automatically with the following command:
+```
+ansible-playbook -v -i hosts install-all.yml --ask-pass -K
+```
+You will be prompted for the sudo and ssh passwords of the user specified in your hosts file, ```ansible_user=adminuser``` in the preceding example.  The Ansible script will then deploy and configure the software, reporting the status of each installation and configuration step as the deployment script progresses.
+
