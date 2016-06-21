@@ -11,7 +11,7 @@ ARA, Inc. Oasis API and compute nodes are able to be deployed in an automated fa
 Along with the software you will have received Ansible installation scripts located in the "install" directory.  Within the install directory there is a file located at: ```./install/group_vars/all``` and another located at ```./install/hosts``` These are the only two files you need to modify.
 
 ```./install/group_vars/all``` looks like the following and consists of the API configuration parameters: 
-```
+``` yaml
 ---
 httpd_port: 8000
 user_to_run_as: ara
