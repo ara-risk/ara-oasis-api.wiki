@@ -31,7 +31,7 @@ your-server-name ansible_connection=ssh     ansible_user=adminuser
 
 Once you have modified your hosts file and made any necessary configuration changes you may then run the Ansible script to deploy and configure your server automatically with the following command:
 ```
-ansible-playbook -v -i hosts install-all.yml --ask-pass -K
+ansible-playbook -i hosts install-all.yml --ask-pass -K
 ```
 You will be prompted for the sudo and ssh passwords of the user specified in your hosts file, ```ansible_user=adminuser``` in the preceding example.  The Ansible script will then deploy and configure the software, reporting the status of each installation and configuration step as the deployment script progresses.
 
