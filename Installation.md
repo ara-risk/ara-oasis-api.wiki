@@ -9,6 +9,15 @@ ARA, Inc. Oasis API and compute nodes are able to be deployed in an automated fa
 * Ansible 2.x (this may be the target server in a single server instance)
 * Access to an account on the target server that has administrative privileges via sudo
 
+To install the prerequisites on the machine you will be deploying from execute the following commands:
+**Ubuntu:**
+``` bash
+sudo apt-get install sshpass ansible
+```
+**RHEL/CentOS:**
+``` bash
+sudo yum install sshpass ansible
+```
 ### Configuring your installation
 Along with the software you will have received an Ansible installation script located in the "install" directory.  Within the install directory there is a file located at: ```./install/group_vars/all``` and another located at ```./install/hosts``` These are the only two files you need to modify.
 
