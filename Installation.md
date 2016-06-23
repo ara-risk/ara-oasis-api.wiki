@@ -35,7 +35,7 @@ ansible-playbook -i hosts install-all.yml --ask-pass -K
 ```
 You will be prompted for the sudo and ssh passwords of the user specified in your hosts file, ```ansible_user=adminuser``` in the preceding example.  The Ansible script will then deploy and configure the software, reporting the status of each installation and configuration step as the deployment script progresses.
 
-*Please Note:* Some of the steps in the install process may take quite a long time depending on the speed of your network and internet connections.  There are many dependencies that are installed by your package managing system and the footprint of the ARA, Inc. data is ~ 50 GB of data; that will take some time to copy to the target server.
+**Please Note:** Some of the steps in the install process may take quite a long time depending on the speed of your network and internet connections.  There are many dependencies that are installed by your package managing system and the footprint of the ARA, Inc. data is ~ 50 GB of data; that will take some time to copy to the target server.
 
 ### Verifying everything installed correctly
 If you received any errors reported by the Ansible install script it may be as simple as re-running the script to finish the install.  In the event you receive an error or warning about an invalid checksum after one of the steps then simply re-run the Ansible installation script - this type of error occurs for reasons related to your network and/or timeout and it is safe to re-run the Ansible installation script.  The script will simply skip steps that were already completed.
