@@ -41,3 +41,10 @@ You will be prompted for the sudo and ssh passwords of the user specified in you
 If you received any errors reported by the Ansible install script it may be as simple as re-running the script to finish the install.  In the event you receive an error or warning about an invalid checksum after one of the steps then simply re-run the Ansible installation script - this type of error occurs for reasons related to your network and/or timeout and it is safe to re-run the Ansible installation script.  The script will simply skip steps that were already completed.
 
 At the completion of the install script, Ansible reports a "PLAY RECAP" with a list of steps that are listed as: OK, changed, unreachable, or failed.  As long as you do not have any unreachable or failed items then you may proceed to verify the installation by pointing a web browser, curl, or wget to one of the servers you deployed to: ```https://your-server-name:8000``` and you should be greeted with the message ```The ARA, Inc. Oasis REST API is up and running!```
+
+Additionally, you may log into the server you deployed to and check the status of the newly deployed services with the following commands:
+``` bash
+sudo systemctl status ara_api_server
+sudo systemctl status ara_api_worker
+```
+Both services should report that they are active and running.
