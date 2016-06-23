@@ -1,10 +1,12 @@
 ARA, Inc. Oasis API and compute nodes are able to be deployed in an automated fashion using the provided Ansible installation script.  Depending on your license type you may be permitted to install the API and compute software on one or many servers.  
 
-### Prerequisites
-* Ubuntu 16.04 with Python 2.7.x installed and configured as the default python or Red Hat Enterprise Linux 7.x or CentOS 7.x
-* Python 2.7.x on the machine you will be deploying from 
-* sshpass on the machine you are deploying from if deploying to remote servers with password authentication
-* Ansible 2.x installed on the machine you will be deploying from (this may be the target server in a single server instance)
+### Prerequisites on the target server
+* Ubuntu 16.04, Red Hat Enterprise Linux 7.x or CentOS 7.x
+* Python 2.7.x (needs to be configured as default on Ubuntu 16.04)
+
+### Prerequisites on the machine you'll be deploying from
+* sshpass if deploying to remote servers with password authentication
+* Ansible 2.x (this may be the target server in a single server instance)
 * Access to an account on the target server that has administrative privileges via sudo
 
 ### Configuring your installation
