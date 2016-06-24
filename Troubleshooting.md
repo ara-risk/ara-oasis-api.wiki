@@ -10,4 +10,9 @@ fatal: [your-server]: FAILED! => {"failed": true, "msg": "Using a SSH password i
 
 **Resolution:** Simply SSH into the machine before running the install script.  This will add the target machine to your list of known hosts and you may then re-run the install script.
 
+#### Task copying data warns or raises error that the checksum value does not match
+**Reason:** This is due to a network or SSH communication failure that resulted in a corrupted or incomplete transfer of one of the files.  
+
+**Resolution:** Simply re-run the installation script.  This error message should go away once you have a good connection and the files are transferred correctly.
+
 ### Troubleshooting Run-time
