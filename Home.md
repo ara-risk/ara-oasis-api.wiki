@@ -6,5 +6,5 @@ Currently the only supported operating systems consist of Ubuntu 16.04, Red Hat 
 
 ## Resources
 * [Installation](Installation)
-* Troubleshooting
-* Support
+* [Troubleshooting](Troubleshooting)
+* [Support](Support)
