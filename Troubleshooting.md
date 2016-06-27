@@ -16,3 +16,9 @@ fatal: [your-server]: FAILED! => {"failed": true, "msg": "Using a SSH password i
 **Resolution:** Simply re-run the installation script.  This error message should go away once you have a good connection and the files are transferred correctly.
 
 ### Troubleshooting Run-time
+If you suspect a run-time error in the ara_api_server or in the ara_api_worker process you may view the current log file by executing journalctl commands to view and manipulate Systemd logs.
+
+For example, `journalctl -u ara_api_server.service` will show you the current log data for the ARA, Inc. REST API and `journalctl -u ara_api_worker.service` will show you the current log data for the ARA, Inc. worker process.  For more information on using Journalctl commands to view and manipulate Systemd logs please reference [DigitalOcean's excellent tutorial](https://www.digitalocean.com/community/tutorials/how-to-use-journalctl-to-view-and-manipulate-systemd-logs) or the man file for journalctl.
+``` bash
+man journalctl
+```
