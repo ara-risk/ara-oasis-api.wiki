@@ -58,4 +58,7 @@ Additionally, you may log into the server you deployed to and check the status o
 sudo systemctl status ara_api_server
 sudo systemctl status ara_api_worker
 ```
-Both services should report that they are active and running.  That's it! The ARA Oasis API is now ready to be used within the Oasis LMF system.
+Both services should report that they are active and running; the output from the above commands should look like the following:
+![service status screen shot](https://github.com/ara-risk/ara-oasis-api/blob/master/api_server_status.png)
+
+That's it! The ARA Oasis API is now ready to be used within the Oasis LMF system.
