@@ -1,1 +1,1 @@
-For immediate support please email or call your account contact.  For convenience you may also submit a ticket through the [ara-oasis-api issues](https://github.com/ara-risk/ara-oasis-api/issues) as this is where support requests will be managed.
+For immediate support please email or call your account contact.  For convenience you may also submit a request through the [ara-oasis-api issues](https://github.com/ara-risk/ara-oasis-api/issues) as this is where support requests will be managed.
