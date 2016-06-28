@@ -40,10 +40,26 @@ localhost        ansible_connection=local
 your-server-name ansible_connection=ssh     ansible_user=adminuser
 ```
 
-Once you have modified your hosts file and made any necessary configuration changes you may then run the Ansible script to deploy and configure your server automatically with the following command:
+Once you have modified your hosts file and made any necessary configuration changes you may then run the Ansible script to deploy and configure your server automatically with one of the following commands.
+
+### Local Installation on Ubuntu
+```
+sudo ansible-playbook -i hosts install-all.yml -K
+```
+You will be prompted for the sudo password of the local and remote users.  The remote user password should be that of the user specified in your hosts file, ```ansible_user=adminuser``` in the preceding example.  The Ansible script will then deploy and configure the software, reporting the status of each installation and configuration step as the deployment script progresses.
+
+### Local Installation on RHEL/CentOS 7.x
+```
+ansible-playbook -i hosts install-all.yml -K
+```
+You will be prompted for the sudo password of the user specified in your hosts file, ```ansible_user=adminuser``` in the preceding example.  The Ansible script will then deploy and configure the software, reporting the status of each installation and configuration step as the deployment script progresses.
+
+
+### Remote Installation over SSH
 ```
 ansible-playbook -i hosts install-all.yml --ask-pass -K
 ```
+
 You will be prompted for the sudo and ssh passwords of the user specified in your hosts file, ```ansible_user=adminuser``` in the preceding example.  The Ansible script will then deploy and configure the software, reporting the status of each installation and configuration step as the deployment script progresses.
 
 **Please Note:** Some of the steps in the install process may take quite a long time depending on the speed of your network and internet connections.  There are many dependencies that are installed by your package managing system and the footprint of the ARA, Inc. data is ~ 50 GB of data; that will take some time to copy to the target server.
