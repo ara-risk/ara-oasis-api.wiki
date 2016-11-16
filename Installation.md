@@ -3,6 +3,7 @@
 * Any Linux operating system
     * Recommended: Ubuntu 14.04+, RHEL / CentOS 7.x+, CoreOS, RancherOS
 * Docker 1.12.x + 
+* Docker compose 1.8 + 
 * 32 + GB of RAM
 * 12 + CPU Cores
 * 500 GB of disk drive space
