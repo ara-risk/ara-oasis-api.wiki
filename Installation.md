@@ -1,3 +1,57 @@
+## Installation with Docker containers:
+### Prerequisites on the host server:
+* Any Linux operating system
+    * Recommended: Ubuntu 14.04+, RHEL / CentOS 7.x+, CoreOS, RancherOS
+* Docker 1.12.x + 
+* 32 + GB of RAM
+* 12 + CPU Cores
+* 500 GB of disk drive space
+
+**Note:** The available RAM, CPU, and disk drive space available on the host will be the determining factor limiting the problem size(s) and number of runs that may be performed.  
+
+### Inventory (your install should contain)
+* ara-data.tar.gz
+* ara-resources.tar.gz
+* docker-compose.yml
+
+### Extract Data and Resources
+Copy the tar.gz files to the host server at a location on the server where you want data to be persisted.  The recommended location would be `/var/www/oasis/ARA_DATA` and `/var/www/oasis/resources`.  Using these paths will save you from needing to edit the `docker-compose.yml` file.  Once completed your directory structure should look like the following:
+```{bash}
+$ ls /var/www/oasis/ARA_DATA/
+aradata.db  flood  high_rise_factor.npy  stormsurge.db  terrain.db  WindGridData.db
+
+$ls /var/www/oasis/resources/
+clearhistory  databases  temp  uploadedfiles  vidxref_template.db
+```
+
+
+### Pull the ARA Docker images and start the containers
+Copy the docker-compose.yml file to your host server. 
+
+You should have a Docker account that has been granted permission to pull copies of the Oasis images.  Log into that account with the following command and provide your credentials when prompted:
+```{bash}
+docker login
+```
+
+If you installed the `ara-resources.tar.gz` and `ara-data.tar.gz` files somewhere other than the recommended install path you will need to edit the docker-compose.yml file and change the volume mounts `/var/www/oasis/ARA_DATA` and `/var/www/oasis/resources` to match your install path.
+
+```{bash}
+docker-compose up -d
+```
+**Note**: The first time you start the containers Docker will download the containers from the coreoasis Docker hub.  The time this will take varies based on your internet connection but should not take more than a few minutes.  Each container is ~ 200MB in size.
+
+### Verify the containers are running
+To verify the containers started correctly execute the following docker command and review the status:
+```{bash}
+docker ps -a
+```
+
+That's it! The ARA, Inc. HurLoss API is now ready to be used by the Oasis Loss Modelling Framework.
+
+
+***
+
+## Installation with Ansible on a "bare-metal" server:
 ARA, Inc. Oasis API and compute nodes are able to be deployed in an automated fashion using the provided Ansible installation script.  Depending on your license type you may be permitted to install the API and compute software on one or many servers.  
 
 ### Prerequisites on the target server
