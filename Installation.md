@@ -16,7 +16,9 @@
 * docker-compose.yml
 
 ### Extract Data and Resources
-Copy the tar.gz files to the host server at a location on the server where you want data to be persisted.  The recommended locations would be `/var/www/oasis/ARA_DATA` and `/var/www/oasis/resources`.  Using these paths will save you from needing to edit the `docker-compose.yml` file.  Once completed your directory structure should look like the following:
+Copy the tar.gz files to the host server at a location on the server where you want data to be persisted.  The recommended locations would be `/var/www/oasis/ARA_DATA` and `/var/www/oasis/resources`.  Using these paths will save you from needing to edit the `docker-compose.yml` file.  
+
+Once completed your directory structure should look like the following:
 ```{bash}
 $ ls /var/www/oasis/ARA_DATA/
 aradata.db  flood  high_rise_factor.npy  stormsurge.db  terrain.db  WindGridData.db
@@ -29,7 +31,7 @@ clearhistory  databases  temp  uploadedfiles  vidxref_template.db
 ### Pull the ARA Docker images and start the containers
 Copy the docker-compose.yml file to your host server. 
 
-You should have a Docker account that has been granted permission to pull copies of the Oasis images.  Log into that account with the following command and provide your credentials when prompted:
+You should have a Docker account that has been granted permission to pull images from the private Oasis Docker Hub.  Log into that account with the following command and provide your credentials when prompted:
 ```{bash}
 docker login
 ```
